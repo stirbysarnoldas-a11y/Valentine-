@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Σρεκ & Αγάπη 💚</title>
+
+<style>
+body {
+  background: #7cb342;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+}
+
+h1, h2 {
+  color: white;
+  text-shadow: 2px 2px 4px #000;
+}
+
+button {
+  font-size: 20px;
+  padding: 15px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #555; color: white; }
+
+#sliderBox {
+  display: none;
+  margin-top: 40px;
+}
+
+#shrekBox {
+  position: relative;
+  display: inline-block;
+}
+
+#shrek {
+  width: 220px;
+}
+
+#ear {
+  position: absolute;
+  width: 45px;
+  top: 95px;
+  left: 175px;
+  transform-origin: left center;
+  transition: transform 0.1s;
+}
+
+input[type=range] {
+  width: 80%;
+  margin-top: 25px;
+}
+
+#valueText {
+  font-size: 24px;
+}
+
+#finalMessage {
+  display: none;
+  margin-top: 30px;
+  font-size: 26px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Θα είσαι η Βαλεντίνα μου; 💕</h1>
+
+<button class="yes" onclick="showSlider()">Ναι 💖</button>
+<button class="no">Όχι 🙈</button>
+
+<div id="sliderBox">
+  <h2>Πόσο με αγαπάς; 😏</h2>
+
+  <div id="shrekBox">
+    <img id="shrek" src="https://i.imgur.com/8QfQZQp.png">
+    <img id="ear" src="https://i.imgur.com/1Q9Z1Zm.png">
+  </div>
+
+  <br>
+
+  <input
+    type="range"
+    min="1"
+    max="10"
+    value="1"
+    oninput="moveEar(this.value)"
+  >
+
+  <div id="valueText">1</div>
+
+  <div id="finalMessage">
+    💚 Το περίμενα φατι μου 😘 <br>
+    και εγώ πολύ 💚
+  </div>
+</div>
+
+<!-- Ήχος μιαου -->
+<audio id="meow" loop>
+  <source src="https://www.myinstants.com/media/sounds/cat-meow.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showSlider() {
+  document.getElementById("sliderBox").style.display = "block";
+}
+
+function moveEar(value) {
+  document.getElementById("valueText").innerText = value;
+
+  const ear = document.getElementById("ear");
+  const meow = document.getElementById("meow");
+
+  // τραβάει αυτί
+  ear.style.transform = "rotate(" + (value * 3) + "deg)";
+
+  // παίζει μιαου όσο ανεβαίνει
+  if (value < 10) {
+    meow.play();
+  }
+
+  // στο 10 σταματάει και βγάζει μήνυμα
+  if (value == 10) {
+    meow.pause();
+    meow.currentTime = 0;
+    document.getElementById("finalMessage").style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
